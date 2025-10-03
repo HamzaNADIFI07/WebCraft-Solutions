@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WebCraft Solutions — Contact</title>
+    <meta name="description" content="Contactez l'agence WebCraft Solutions." />
+    <script type="module" src="../js/contact.js"></script>
+    <script src="../js/theme.js"></script>
+
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { 
+            darkMode: 'class',
+            theme: { 
+                extend: { 
+                    colors: { surface:'#111826' } 
+                } 
+            } 
+        }
+    </script>
+</head>
+
+<body class="min-h-screen bg-white text-gray-800 dark:bg-gradient-to-b dark:from-[#0b0f14] dark:to-[#0f1625] dark:text-white">
+    <header class="sticky top-0 z-10 backdrop-blur bg-gray-100 dark:bg-black/40 border-b border-gray-200 dark:border-white/10">
+        <div class="max-w-[1200px] mx-auto px-6 py-4 flex items-center">
+            <a href="../index.html" class="flex items-baseline gap-1 no-underline">
+                <span class="text-2xl font-extrabold bg-gradient-to-r from-accent to-accent2 bg-clip-text text-transparent">
+                    WebCraft
+                </span>
+                <span class="text-sm font-medium text-gray-700 dark:text-gray-300 tracking-wide">
+                    Solutions
+                </span>
+            </a>
+
+            <nav class="flex items-center ml-auto gap-4" role="navigation" aria-label="Navigation principale">
+                <ul class="flex gap-3 m-0 p-0 list-none">
+                    <li><a class="px-3 py-2 rounded-full text-gray-800 dark:text-white/80 hover:bg-gray-200 dark:hover:bg-white/10 transition" href="../index.html">Accueil</a></li>
+                    <li><a class="px-3 py-2 rounded-full text-gray-800 dark:text-white/80 hover:bg-gray-200 dark:hover:bg-white/10 transition" href="./about.html">À propos</a></li>
+                    <li><a class="px-3 py-2 rounded-full text-white bg-gray-900/80 dark:text-white/80 dark:bg-white/10 rounded-full" href="./contact.html">Contact</a></li>
+                </ul>
+                <button id="themeToggle" class="px-3 py-2 rounded-full bg-gray-200 dark:bg-white/10 hover:bg-gray-300 dark:hover:bg-white/20 transition">
+                    🌙
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="max-w-[800px] mx-auto px-6 py-8">
+        <section class="contact" aria-labelledby="contact-title">
+            <h1 id="contact-title" class="text-3xl font-bold text-gray-900 dark:text-white">Nous contacter</h1>
+
+            <form id="contactForm" novalidate class="mt-6 space-y-4">
+                <div class="form__row">
+                    <label for="name" class="block mb-1 text-gray-800 dark:text-white">Nom <span aria-hidden="true" class="text-red-500">*</span></label>
+                    <input id="name" name="name" type="text" autocomplete="name" required aria-required="true"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-900 outline-none focus:ring-2 focus:ring-indigo-400
+                    dark:border-white/10 dark:bg-[#0f1625] dark:text-white " />
+                    <p class="field-error text-red-600 dark:text-red-200 mt-1" id="nameError" role="alert" hidden>Le nom est requis.</p>
+                </div>
+
+                <div class="form__row">
+                    <label for="email" class="block mb-1 text-gray-800 dark:text-white">Email <span aria-hidden="true" class="text-red-500">*</span></label>
+                    <input id="email" name="email" type="email" autocomplete="email" required aria-required="true"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-900 outline-none focus:ring-2 focus:ring-indigo-400
+                    dark:border-white/10 dark:bg-[#0f1625] dark:text-white" />
+                    <p class="field-error text-red-600 dark:text-red-200 mt-1" id="emailError" role="alert" hidden>Adresse email invalide.</p>
+                </div>
+
+                <div class="form__row">
+                    <label for="message" class="block mb-1 text-gray-800 dark:text-white">Message <span aria-hidden="true" class="text-red-500">*</span></label>
+                    <textarea id="message" name="message" rows="6" required aria-required="true"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-gray-900 outline-none focus:ring-2 focus:ring-indigo-400
+                    dark:border-white/10 dark:bg-[#0f1625] dark:text-white"></textarea>
+                    <p class="field-error text-red-600 dark:text-red-200 mt-1" id="messageError" role="alert" hidden>Le message est requis.</p>
+                </div>
+
+                <button class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-gray-900/80 text-white hover:bg-gray-900 transition shadow
+                dark:bg-white/10 dark:hover:bg-white/15" type="submit">
+                Envoyer
+                </button>
+                <p id="formFeedback" class="form__feedback mt-3 text-emerald-700 dark:text-emerald-300" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer role="contentinfo" class="border-t border-gray-200 dark:border-white/10">
+        <div class="max-w-[1200px] mx-auto px-6 py-6 text-center text-gray-600 dark:text-white/70">
+            © <span id="year"></span> WebCraft Solutions — Tous droits réservés.
+            <ul class="flex gap-4 justify-center mt-2">
+                <li>
+                    <a href="#" aria-label="LinkedIn">
+                        <img src="https://img.icons8.com/fluency/48/linkedin.png" alt="LinkedIn" class="w-8 h-8 hover:scale-110 transition" />
+                    </a>
+                </li>
+                <li>
+                    <a href="#" aria-label="GitHub">
+                        <img src="https://img.icons8.com/fluency/48/github.png" alt="GitHub" class="w-8 h-8 hover:scale-110 transition" />
+                    </a>
+                </li>
+                <li>
+                    <a href="#" aria-label="X (ancien Twitter)">
+                        <img src="https://img.icons8.com/ios-filled/50/twitterx--v1.png" alt="X" class="w-8 h-8 hover:scale-110 transition bg-white rounded-full p-1" />
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </footer>
+
+
+</body>
+</html>
